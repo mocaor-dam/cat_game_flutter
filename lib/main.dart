@@ -10,6 +10,21 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Home();
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Glass Tile Game',
+      theme: ThemeData(
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color.fromRGBO(176, 32, 77, 1),
+          foregroundColor: Colors.white,
+          centerTitle: true,
+        ),
+        scaffoldBackgroundColor: Colors.grey[300]
+      ),
+      home:  Home(),
+    );
   }
+  
+  
+
 }
