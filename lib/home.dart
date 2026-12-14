@@ -14,45 +14,71 @@
 [] TODO: Mi código es legible y está bien comentando.
  */
 
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-class Home extends StatefulWidget{
+class Home extends StatefulWidget {
   @override
   State<StatefulWidget> createState() => HomeState();
 }
 
-class HomeState extends State<Home>{
+class HomeState extends State<Home> {
   final _formKey = GlobalKey<FormState>();
-  var _contUsuario;
-  var _contPassword;
+  var _contName;
+  var _contLastName;
+  var _contAge;
+
+  @override
+  void dispose() {
+    _contName.dispose();
+    _contLastName.dispose();
+    _contAge.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Padding(
-        padding: const EdgeInsets.all(8.0),
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Glass Tile Game"),
+      ),
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 100.0),
         child: Column(
           children: [
             Expanded(child: Image.asset("assets/images/logo.png")),
-            Expanded(child: Form(
-                key: _formKey,
-                child: Column(
-                  children: [
-                    TextField(
-                      decoration: InputDecoration(
-                        labelText: "First Name",
-                        hintText: "First Name",
-                      )
-                    )
-                  ],
-            )))
-          ]
+            Expanded(
+                child: Form(
+              key: _formKey,
+              child: Column(
+                children: [
+                  TextFormField(
+                    controller: _contName,
+                    decoration: InputDecoration(
+                      labelText: "First Name",
+                      hintText: "First Name",
+                    ),
+                  ),
+                  TextFormField(
+                    controller: _contLastName,
+                    decoration: InputDecoration(
+                      labelText: "Last Name",
+                      hintText: "Last Name",
+                    ),
+                  ),
+                  TextFormField(
+                    controller: _contAge,
+                    decoration: InputDecoration(
+                      labelText: "Age",
+                      hintText: "Age",
+                    ),
+                  )
+                ],
+              ),
+            ))
+          ],
         ),
       ),
     );
   }
-
 }
-
