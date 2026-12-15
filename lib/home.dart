@@ -8,49 +8,55 @@
 [X] TODO: Añadir para el segundo campo de entrada la validación. Su valor debe tener entre
     3 y 8 caracteres. El teclado a mostrar es acorde con los datos de entrada.
 [X] TODO: Añadir para el tercer campo de entrada la validación. La edad introducida
-    debe estar comprendida entre 18 y 100 ambos inclusive. 
+    debe estar comprendida entre 18 y 100 ambos inclusive.
     El teclado a mostrar es acorde con los datos de entrada.
-[] TODO: Añadir funcionalidad al botón.
-[] TODO: Mi código es legible y está bien comentando.
+[X] TODO: Añadir funcionalidad al botón.
+[X] TODO: Mi código es legible y está bien comentando.
  */
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+// Importa la segunda pantalla (asegúrate de que la clase en terms_conditions.dart se llame TermsConditions)
+import 'terms_conditions.dart';
 
 class Home extends StatefulWidget {
+  const Home({Key? key}) : super(key: key);
+
   @override
   State<StatefulWidget> createState() => HomeState();
 }
 
 class HomeState extends State<Home> {
+  // Clave global para validar el formulario
   final _formKey = GlobalKey<FormState>();
-  var _contName = TextEditingController();
-  var _contLastName = TextEditingController();
-  var _contAge = TextEditingController();
+
+  // Controladores para recoger el texto de cada campo
+  final _contName = TextEditingController();
+  final _contLastName = TextEditingController();
+  final _contAge = TextEditingController();
 
   @override
   void dispose() {
+    // Liberamos memoria al cerrar la vista
     _contName.dispose();
     _contLastName.dispose();
     _contAge.dispose();
     super.dispose();
   }
 
-  // Metodo auxiliar para dar estilo a los campos y cambiar el borde según el foco
+  /// Configura el estilo de los campos de texto y cambia su diseño al recibir el foco:
+  /// - Sin foco: borde rectangular completo (OutlineInputBorder).
+  /// - Con foco: solo línea inferior (UnderlineInputBorder).
   InputDecoration _estiloCampo(String texto) {
     return InputDecoration(
       labelText: texto,
       hintText: texto,
       labelStyle: const TextStyle(color: Colors.black87),
-      // Estilo cuando NO tiene el foco: recuadro completo
       enabledBorder: const OutlineInputBorder(
         borderSide: BorderSide(color: Colors.black, width: 1.5),
       ),
-      // Estilo cuando SÍ tiene el foco: solo línea inferior
       focusedBorder: const UnderlineInputBorder(
         borderSide: BorderSide(color: Colors.black, width: 2.0),
       ),
-      // Estilos cuando salte un error de validación
       errorBorder: const OutlineInputBorder(
         borderSide: BorderSide(color: Colors.red, width: 1.5),
       ),
@@ -60,99 +66,124 @@ class HomeState extends State<Home> {
     );
   }
 
+  /// Valida el formulario y navega a la pantalla de Términos y Condiciones
+  void _validarYNavegar() {
+    if (_formKey.currentState!.validate()) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => TermsConditions(),
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
+      // Color de fondo gris claro indicado en la documentación
+      backgroundColor: Colors.grey[300],
       body: SafeArea(
-        child: Padding(
+        child: Center(
+          // SingleChildScrollView evita desbordamientos al abrir el teclado o mostrar errores
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 50.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // Logotipo superior con anchura exacta de 250 px
+                Image.asset(
+                  "assets/images/logo.png",
+                  width: 250,
+                ),
 
-          padding: const EdgeInsets.symmetric(horizontal: 50.0),
-          child: Column(
-            children: [
-              Expanded(child: Image.asset("assets/images/logo.png")),
-              Expanded(
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    children: [
-                      // Campo 1: First Name (entre 3 y 8 caracteres, teclado de nombre)
-                      TextFormField(
-                        controller: _contName,
-                        keyboardType: TextInputType.name,
-                        decoration: _estiloCampo("First Name"),
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return 'Introduce tu nombre';
-                          }
-                          if (value.trim().length < 3 || value.trim().length > 8) {
-                            return 'Debe tener entre 3 y 8 caracteres';
-                          }
-                          return null; // Válido
-                        },
-                      ),
-                      const SizedBox(height: 10),
-                      // Campo 2: Last Name (entre 3 y 8 caracteres, teclado de nombre)
-                      TextFormField(
-                        controller: _contLastName,
-                        keyboardType: TextInputType.name,
-                        decoration: _estiloCampo("Last Name"),
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return 'Introduce tu apellido';
-                          }
-                          if (value.trim().length < 3 || value.trim().length > 8) {
-                            return 'Debe tener entre 3 y 8 caracteres';
-                          }
-                          return null; // Válido
-                        }
-                      ),
-                      const SizedBox(height: 10),
-                      // Campo 3: Age (entre 18 y 100 inclusive, teclado numérico)
-                      TextFormField(
-                        controller: _contAge,
-                        keyboardType: TextInputType.number,
-                        decoration: _estiloCampo("Age"),
-                        validator: (value) {
-                          if (value == null || value
-                              .trim()
-                              .isEmpty) {
-                            return 'Introduce tu edad';
-                          }
-                          final edad = int.tryParse(value.trim());
-                          if (edad == null || edad < 18 || edad > 100) {
-                            return 'Debe estar comprendida entre 18 y 100';
-                          }
-                          return null; // Válido
-                        }
-                      ),
-                      const SizedBox(height: 20),
-                      ElevatedButton.icon(
-                        onPressed: () {},
-                        icon: const Icon(
-                          Icons.gamepad,
-                          color: Colors.blue,
+                // Bloque de formulario + botón con separación superior e inferior de 50 px
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 50.0),
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      children: [
+                        // Campo 1: First Name (entre 3 y 10 caracteres según el PDF)
+                        TextFormField(
+                          controller: _contName,
+                          keyboardType: TextInputType.name,
+                          decoration: _estiloCampo("First Name"),
+                          validator: (value) {
+                            if (value == null || value.trim().isEmpty) {
+                              return 'Introduce tu nombre';
+                            }
+                            if (value.trim().length < 3 || value.trim().length > 10) {
+                              return 'Debe tener entre 3 y 10 caracteres';
+                            }
+                            return null;
+                          },
                         ),
-                        label: const Text(
-                          "Go!!",
-                          style: TextStyle(color: Colors.black),
+                        const SizedBox(height: 10),
+
+                        // Campo 2: Last Name (entre 3 y 10 caracteres según el PDF)
+                        TextFormField(
+                          controller: _contLastName,
+                          keyboardType: TextInputType.name,
+                          decoration: _estiloCampo("Last Name"),
+                          validator: (value) {
+                            if (value == null || value.trim().isEmpty) {
+                              return 'Introduce tu apellido';
+                            }
+                            if (value.trim().length < 3 || value.trim().length > 10) {
+                              return 'Debe tener entre 3 y 10 caracteres';
+                            }
+                            return null;
+                          },
                         ),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.pinkAccent,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 18.0,
-                            vertical: 10.0,
+                        const SizedBox(height: 10),
+
+                        // Campo 3: Age (entre 18 y 100 inclusive)
+                        TextFormField(
+                          controller: _contAge,
+                          keyboardType: TextInputType.number,
+                          decoration: _estiloCampo("Age"),
+                          validator: (value) {
+                            if (value == null || value.trim().isEmpty) {
+                              return 'Introduce tu edad';
+                            }
+                            final edad = int.tryParse(value.trim());
+                            if (edad == null || edad < 18 || edad > 100) {
+                              return 'Debe estar comprendida entre 18 y 100';
+                            }
+                            return null;
+                          },
+                        ),
+                        const SizedBox(height: 20),
+
+                        // Botón de inicio con color RGB(239, 56, 103)
+                        ElevatedButton.icon(
+                          onPressed: _validarYNavegar,
+                          icon: const Icon(
+                            Icons.gamepad,
+                            color: Colors.blue,
                           ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(5.0),
+                          label: const Text(
+                            "Go!!",
+                            style: TextStyle(color: Colors.black),
+                          ),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color.fromRGBO(239, 56, 103, 1),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 18.0,
+                              vertical: 10.0,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(5.0),
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
