@@ -12,7 +12,6 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Glass Tile Game',
       theme: ThemeData(
         appBarTheme: const AppBarTheme(
           backgroundColor: Color.fromRGBO(176, 32, 77, 1),
